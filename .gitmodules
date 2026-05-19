@@ -1,0 +1,6 @@
+[submodule "MediaCrawler"]
+	path = MediaCrawler
+	url = https://github.com/NanmiCoder/MediaCrawler.git
+[submodule "awesome-design-md"]
+	path = awesome-design-md
+	url = https://github.com/VoltAgent/awesome-design-md.git

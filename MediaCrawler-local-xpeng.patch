@@ -1,0 +1,137 @@
+﻿diff --git a/config/base_config.py b/config/base_config.py
+index 49c35ce..46929c0 100644
+--- a/config/base_config.py
++++ b/config/base_config.py
+@@ -24,7 +24,7 @@ PLATFORM = "xhs"  # Platform, xhs | dy | ks | bili | wb | tieba | zhihu
+ # 开启后 API 走 webapi.rednote.com，cookie 域使用 .rednote.com
+ XHS_INTERNATIONAL = False
+ 
+-KEYWORDS = "编程副业,编程兼职"  # Keyword search configuration, separated by English commas
++KEYWORDS = "小鹏汽车"  # Keyword search configuration, separated by English commas
+ LOGIN_TYPE = "qrcode"  # qrcode or phone or cookie
+ COOKIES = ""
+ CRAWLER_TYPE = (
+@@ -95,7 +95,7 @@ USER_DATA_DIR = "%s_user_data_dir"  # %s will be replaced by platform name
+ START_PAGE = 1
+ 
+ # Control the number of crawled videos/posts
+-CRAWLER_MAX_NOTES_COUNT = 15
++CRAWLER_MAX_NOTES_COUNT = 10
+ 
+ # Controlling the number of concurrent crawlers
+ MAX_CONCURRENCY_NUM = 1
+@@ -107,7 +107,7 @@ ENABLE_GET_MEIDAS = False
+ ENABLE_GET_COMMENTS = True
+ 
+ # Control the number of crawled first-level comments (single video/post)
+-CRAWLER_MAX_COMMENTS_COUNT_SINGLENOTES = 10
++CRAWLER_MAX_COMMENTS_COUNT_SINGLENOTES = 20
+ 
+ # Whether to enable the mode of crawling second-level comments. By default, crawling of second-level comments is not enabled.
+ # If the old version of the project uses db, you need to refer to schema/tables.sql line 287 to add table fields.
+diff --git a/config/weibo_config.py b/config/weibo_config.py
+index 6a561b1..f4d7f5a 100644
+--- a/config/weibo_config.py
++++ b/config/weibo_config.py
+@@ -21,7 +21,7 @@
+ # Weibo platform configuration
+ 
+ # Search type, the specific enumeration value is in media_platform/weibo/field.py
+-WEIBO_SEARCH_TYPE = "default"
++WEIBO_SEARCH_TYPE = "popular"
+ 
+ # Specify Weibo ID list
+ WEIBO_SPECIFIED_ID_LIST = [
+diff --git a/media_platform/bilibili/core.py b/media_platform/bilibili/core.py
+index c051fd6..57c89d9 100644
+--- a/media_platform/bilibili/core.py
++++ b/media_platform/bilibili/core.py
+@@ -206,7 +206,7 @@ class BilibiliCrawler(AbstractCrawler):
+                     keyword=keyword,
+                     page=page,
+                     page_size=bili_limit_count,
+-                    order=SearchOrderType.DEFAULT,
++                    order=SearchOrderType.MOST_CLICK,
+                     pubtime_begin_s=0,  # Publish date start timestamp
+                     pubtime_end_s=0,  # Publish date end timestamp
+                 )
+@@ -281,7 +281,7 @@ class BilibiliCrawler(AbstractCrawler):
+                             keyword=keyword,
+                             page=page,
+                             page_size=bili_limit_count,
+-                            order=SearchOrderType.DEFAULT,
++                            order=SearchOrderType.MOST_CLICK,
+                             pubtime_begin_s=pubtime_begin_s,
+                             pubtime_end_s=pubtime_end_s,
+                         )
+diff --git a/media_platform/douyin/core.py b/media_platform/douyin/core.py
+index c0e9372..a9d1d4c 100644
+--- a/media_platform/douyin/core.py
++++ b/media_platform/douyin/core.py
+@@ -41,7 +41,7 @@ from var import crawler_type_var, source_keyword_var
+ 
+ from .client import DouYinClient
+ from .exception import DataFetchError
+-from .field import PublishTimeType
++from .field import PublishTimeType, SearchSortType
+ from .help import parse_video_info_from_url, parse_creator_info_from_url
+ from .login import DouYinLogin
+ 
+@@ -146,6 +146,7 @@ class DouYinCrawler(AbstractCrawler):
+                     posts_res = await self.dy_client.search_info_by_keyword(
+                         keyword=keyword,
+                         offset=page * dy_limit_count - dy_limit_count,
++                        sort_type=SearchSortType.MOST_LIKE,
+                         publish_time=PublishTimeType(config.PUBLISH_TIME_TYPE),
+                         search_id=dy_search_id,
+                     )
+diff --git a/media_platform/douyin/login.py b/media_platform/douyin/login.py
+index 4b76d11..44a451c 100644
+--- a/media_platform/douyin/login.py
++++ b/media_platform/douyin/login.py
+@@ -47,7 +47,7 @@ class DouYinLogin(AbstractLogin):
+         self.browser_context = browser_context
+         self.context_page = context_page
+         self.login_phone = login_phone
+-        self.scan_qrcode_time = 60
++        self.scan_qrcode_time = 300
+         self.cookie_str = cookie_str
+ 
+     async def begin(self):
+@@ -112,22 +112,27 @@ class DouYinLogin(AbstractLogin):
+         """If the login dialog box does not pop up automatically, we will manually click the login button"""
+         dialog_selector = "xpath=//div[@id='login-panel-new']"
+         try:
+-            # check dialog box is auto popup and wait for 10 seconds
+-            await self.context_page.wait_for_selector(dialog_selector, timeout=1000 * 10)
++            # check dialog box is auto popup and wait longer for manual login readiness
++            await self.context_page.wait_for_selector(dialog_selector, timeout=1000 * 60)
+         except Exception as e:
+             utils.logger.error(f"[DouYinLogin.popup_login_dialog] login dialog box does not pop up automatically, error: {e}")
+             utils.logger.info("[DouYinLogin.popup_login_dialog] login dialog box does not pop up automatically, we will manually click the login button")
+-            login_button_ele = self.context_page.locator("xpath=//p[text() = '登录']")
+-            await login_button_ele.click()
+-            await asyncio.sleep(0.5)
++            login_button_ele = self.context_page.locator("xpath=//p[text() = '登录']").first
++            await login_button_ele.click(timeout=1000 * 30)
++            await asyncio.sleep(2)
+ 
+     async def login_by_qrcode(self):
+         utils.logger.info("[DouYinLogin.login_by_qrcode] Begin login douyin by qrcode...")
+         qrcode_img_selector = "xpath=//div[@id='animate_qrcode_container']//img"
+-        base64_qrcode_img = await utils.find_login_qrcode(
+-            self.context_page,
+-            selector=qrcode_img_selector
+-        )
++        base64_qrcode_img = None
++        for _ in range(self.scan_qrcode_time):
++            base64_qrcode_img = await utils.find_login_qrcode(
++                self.context_page,
++                selector=qrcode_img_selector
++            )
++            if base64_qrcode_img:
++                break
++            await asyncio.sleep(1)
+         if not base64_qrcode_img:
+             utils.logger.info("[DouYinLogin.login_by_qrcode] login qrcode not found please confirm ...")
+             sys.exit()

@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XPENG VOC Intelligent Sentinel</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/dashboard.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero panel">
+      <div>
+        <p class="eyebrow">XPENG VOC INTELLIGENT SENTINEL</p>
+        <h1>社区舆情智能哨兵</h1>
+        <p class="subtitle">热榜帖子与代表评论进入本地分析链路，自动生成趋势洞察、情绪结构与运营建议。</p>
+      </div>
+      <div class="hero-actions">
+        <div id="platformTabs" class="platform-tabs"></div>
+        <button id="refreshBtn" class="primary-btn">刷新当前舆论</button>
+        <div id="crawlProgress" class="crawl-progress hidden">
+          <div class="progress-head">
+            <span id="progressText">准备采集</span>
+            <strong id="progressValue">0%</strong>
+          </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card"><span>当前热帖</span><strong id="postCount">--</strong><small>Top public opinions</small></article>
+      <article class="kpi-card"><span>代表评论</span><strong id="commentCount">--</strong><small>Sampled comments</small></article>
+      <article class="kpi-card"><span>核心话题</span><strong id="topicCount">--</strong><small>Detected clusters</small></article>
+      <article class="kpi-card"><span>首要关注</span><strong id="topConcern">--</strong><small>Priority issue</small></article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel chart-panel">
+        <div class="section-head">
+          <p class="eyebrow">SENTIMENT STRUCTURE</p>
+          <h2>评论情绪分布</h2>
+        </div>
+        <canvas id="sentimentChart"></canvas>
+        <div id="sentimentLegend" class="legend"></div>
+      </article>
+
+      <article class="panel report-panel">
+        <div class="section-head">
+          <p class="eyebrow">EXECUTIVE SUMMARY</p>
+          <h2>一句话趋势</h2>
+        </div>
+        <p id="headline" class="headline">加载中...</p>
+        <div id="overview" class="bullet-list"></div>
+      </article>
+    </section>
+
+    <section class="triple-grid">
+      <article class="panel insight-card positive">
+        <div class="section-head"><p class="eyebrow">POSITIVE</p><h2>好评集中点</h2></div>
+        <div id="positiveList" class="bullet-list"></div>
+      </article>
+      <article class="panel insight-card neutral">
+        <div class="section-head"><p class="eyebrow">WATCH</p><h2>中评关注点</h2></div>
+        <div id="neutralList" class="bullet-list"></div>
+      </article>
+      <article class="panel insight-card negative">
+        <div class="section-head"><p class="eyebrow">PRIORITY</p><h2>差评风险点</h2></div>
+        <div id="negativeList" class="bullet-list"></div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid bottom-grid">
+      <article class="panel">
+        <div class="section-head"><p class="eyebrow">ACTIONS</p><h2>运营建议</h2></div>
+        <div id="actions" class="bullet-list action-list"></div>
+      </article>
+      <article class="panel">
+        <div class="section-head"><p class="eyebrow">SCRIPTS</p><h2>对外沟通话术</h2></div>
+        <div id="scripts" class="script-box"></div>
+      </article>
+    </section>
+  </main>
+  <script src="/static/dashboard.js?v=20260519-staged-refresh"></script>
+</body>
+</html>
+

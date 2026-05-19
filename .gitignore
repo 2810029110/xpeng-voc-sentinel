@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local env and generated output
+.env
+.omx/
+data/mock_feishu/
+data/reports/
+
+# MediaCrawler runtime-heavy/local state
+MediaCrawler/.venv/
+MediaCrawler/browser_data/
+MediaCrawler/cache/
+MediaCrawler/data/
+MediaCrawler/__pycache__/
+MediaCrawler/**/__pycache__/
+MediaCrawler/.pytest_cache/
+
+# Frontend/package caches if generated locally
+node_modules/
+MediaCrawler/node_modules/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

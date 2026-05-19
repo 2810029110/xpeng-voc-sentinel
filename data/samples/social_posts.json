@@ -1,0 +1,144 @@
+﻿[
+  {
+    "post_id": "wb_hot_001",
+    "platform": "weibo",
+    "source_type": "hotboard",
+    "rank": 3,
+    "author": "新能源热榜观察",
+    "title": "小鹏G6冬季高速续航引发讨论",
+    "text": "小鹏G6冬天高速续航是不是虚标？满电跑高速掉得太快，感觉被宣传误导了。#小鹏汽车#",
+    "keyword": "小鹏汽车",
+    "metrics": {"likes": 1820, "comments": 386, "shares": 74, "views": 310000, "hot_score": 91.5},
+    "comments": [
+      {"comment_id": "wb_g6_001", "author": "车主A", "text": "我也觉得冬天高速电耗高，但开空调和速度影响确实很大。", "likes": 233, "sentiment_hint": "neutral"},
+      {"comment_id": "wb_g6_002", "author": "准车主B", "text": "如果宣传和实际差距太大，希望官方解释清楚，不然很像虚标。", "likes": 268, "sentiment_hint": "negative"},
+      {"comment_id": "wb_g6_003", "author": "理性用户", "text": "CLTC本来就是工况，不等于真实高速续航。", "likes": 95, "sentiment_hint": "neutral"},
+      {"comment_id": "wb_g6_004", "author": "G6车主", "text": "市区通勤能耗我挺满意，高速冬天确实要打折。", "likes": 176, "sentiment_hint": "positive"}
+    ],
+    "published_at": "2026-05-18T09:15:00Z"
+  },
+  {
+    "post_id": "wb_hot_002",
+    "platform": "weibo",
+    "source_type": "hotboard",
+    "rank": 5,
+    "author": "车圈热议榜",
+    "title": "网传小鹏X9刹车安全问题持续发酵",
+    "text": "网传小鹏X9刹车失灵还隐瞒事故，这种车还能买吗？求官方解释。",
+    "keyword": "小鹏汽车",
+    "metrics": {"likes": 2180, "comments": 544, "shares": 190, "views": 480000, "hot_score": 94.2},
+    "comments": [
+      {"comment_id": "wb_safe_001", "author": "路人甲", "text": "这种事要看官方调查，不能只看网传。", "likes": 410, "sentiment_hint": "neutral"},
+      {"comment_id": "wb_safe_002", "author": "情绪用户", "text": "如果是真的太危险了，必须曝光。", "likes": 379, "sentiment_hint": "negative"},
+      {"comment_id": "wb_safe_003", "author": "车主", "text": "没有看到明确证据，先别传谣。", "likes": 188, "sentiment_hint": "neutral"},
+      {"comment_id": "wb_safe_004", "author": "安全敏感用户", "text": "刹车这种安全问题必须第一时间回应，沉默只会扩大恐慌。", "likes": 355, "sentiment_hint": "negative"}
+    ],
+    "published_at": "2026-05-18T11:05:00Z"
+  },
+  {
+    "post_id": "dy_hot_001",
+    "platform": "douyin",
+    "source_type": "hotboard",
+    "rank": 2,
+    "author": "买车避坑指南",
+    "title": "小鹏MONA M03价格香不香？",
+    "text": "MONA M03配置看着很满，但价格如果再降一点是不是更有竞争力？同价位选择太多了。",
+    "keyword": "小鹏汽车",
+    "metrics": {"likes": 3560, "comments": 821, "shares": 260, "views": 790000, "hot_score": 97.3},
+    "comments": [
+      {"comment_id": "dy_price_001", "author": "预算党", "text": "价格再低一万就很能打，现在还想等等优惠。", "likes": 560, "sentiment_hint": "neutral"},
+      {"comment_id": "dy_price_002", "author": "对比用户", "text": "同价位竞品太多，小鹏必须把金融政策讲清楚。", "likes": 418, "sentiment_hint": "neutral"},
+      {"comment_id": "dy_price_003", "author": "准车主", "text": "配置确实香，价格如果稳定别背刺老车主就行。", "likes": 337, "sentiment_hint": "positive"},
+      {"comment_id": "dy_price_004", "author": "吐槽用户", "text": "优惠不透明最烦，今天一个价明天一个价。", "likes": 296, "sentiment_hint": "negative"}
+    ],
+    "published_at": "2026-05-18T12:10:00Z"
+  },
+  {
+    "post_id": "dy_hot_002",
+    "platform": "douyin",
+    "source_type": "hotboard",
+    "rank": 8,
+    "author": "家庭用车日记",
+    "title": "小鹏X9空间舒适度被家庭用户点赞",
+    "text": "周末试驾小鹏X9，第三排空间和后排舒适度比想象中好，家用属性挺强。",
+    "keyword": "小鹏汽车",
+    "metrics": {"likes": 1560, "comments": 198, "shares": 83, "views": 230000, "hot_score": 73.7},
+    "comments": [
+      {"comment_id": "dy_x9_001", "author": "二胎家庭", "text": "X9空间确实舒服，老人小孩坐后排都满意。", "likes": 260, "sentiment_hint": "positive"},
+      {"comment_id": "dy_x9_002", "author": "试驾用户", "text": "座椅和静音不错，家用体验有惊喜。", "likes": 182, "sentiment_hint": "positive"},
+      {"comment_id": "dy_x9_003", "author": "观望用户", "text": "空间好评，但还是想看看长期质量稳定性。", "likes": 127, "sentiment_hint": "neutral"}
+    ],
+    "published_at": "2026-05-18T14:00:00Z"
+  },
+  {
+    "post_id": "xhs_hot_001",
+    "platform": "xiaohongshu",
+    "source_type": "hotboard",
+    "rank": 4,
+    "author": "女生选车日记",
+    "title": "小鹏P7i外观内饰真的很戳我",
+    "text": "P7i外观线条和内饰氛围感都不错，拍照也好看，但颜色选择还能再丰富点。",
+    "keyword": "小鹏汽车",
+    "metrics": {"likes": 1880, "comments": 260, "shares": 144, "views": 260000, "hot_score": 88.6},
+    "comments": [
+      {"comment_id": "xhs_design_001", "author": "颜值党", "text": "P7i侧面线条真的好看，内饰也很清爽。", "likes": 244, "sentiment_hint": "positive"},
+      {"comment_id": "xhs_design_002", "author": "纠结颜色", "text": "外观不错，但希望有更多低饱和颜色。", "likes": 171, "sentiment_hint": "neutral"},
+      {"comment_id": "xhs_design_003", "author": "体验用户", "text": "座椅颜色和氛围灯搭配挺高级。", "likes": 133, "sentiment_hint": "positive"},
+      {"comment_id": "xhs_design_004", "author": "挑剔用户", "text": "内饰材质细节还可以再精致一点。", "likes": 119, "sentiment_hint": "neutral"}
+    ],
+    "published_at": "2026-05-18T10:40:00Z"
+  },
+  {
+    "post_id": "xhs_hot_002",
+    "platform": "xiaohongshu",
+    "source_type": "keyword_search",
+    "rank": 11,
+    "author": "G9车主",
+    "title": "G9车机偶发卡死反馈",
+    "text": "G9最近车机偶发卡死，重启后恢复，希望官方尽快修复这个故障。",
+    "keyword": "小鹏汽车",
+    "metrics": {"likes": 1288, "comments": 241, "shares": 52, "views": 174000, "hot_score": 84.9},
+    "comments": [
+      {"comment_id": "xhs_g9_001", "author": "车主1", "text": "我也遇到过一次，导航卡死后只能重启，挺影响体验。", "likes": 243, "sentiment_hint": "negative"},
+      {"comment_id": "xhs_g9_002", "author": "车主2", "text": "建议收集版本号和日志，不然很难复现。", "likes": 66, "sentiment_hint": "neutral"},
+      {"comment_id": "xhs_g9_003", "author": "老车主", "text": "底盘和空间我很满意，但车机稳定性确实要继续优化。", "likes": 188, "sentiment_hint": "neutral"},
+      {"comment_id": "xhs_g9_004", "author": "吐槽用户", "text": "几十万的车车机还卡死，这个故障不能接受。", "likes": 221, "sentiment_hint": "negative"}
+    ],
+    "published_at": "2026-05-18T13:10:00Z"
+  },
+  {
+    "post_id": "bili_hot_001",
+    "platform": "bilibili",
+    "source_type": "hotboard",
+    "rank": 6,
+    "author": "智能车硬核测评",
+    "title": "小鹏XNGP功能边界实测",
+    "text": "我们测试了小鹏XNGP在施工路段、匝道和复杂路口的表现，功能强但边界需要讲清楚。",
+    "keyword": "小鹏汽车",
+    "metrics": {"likes": 2460, "comments": 498, "shares": 310, "views": 640000, "hot_score": 93.1},
+    "comments": [
+      {"comment_id": "bili_func_001", "author": "技术党", "text": "希望官方把XNGP接管边界做成更清楚的视频说明。", "likes": 366, "sentiment_hint": "neutral"},
+      {"comment_id": "bili_func_002", "author": "老车主", "text": "高速NGP很稳，城区复杂路口确实要谨慎。", "likes": 282, "sentiment_hint": "positive"},
+      {"comment_id": "bili_func_003", "author": "质疑用户", "text": "宣传太满会让新手误解，出了问题很危险。", "likes": 251, "sentiment_hint": "negative"},
+      {"comment_id": "bili_func_004", "author": "科普观众", "text": "辅助驾驶不是自动驾驶，这点要反复强调。", "likes": 198, "sentiment_hint": "neutral"}
+    ],
+    "published_at": "2026-05-18T15:00:00Z"
+  },
+  {
+    "post_id": "bili_hot_002",
+    "platform": "bilibili",
+    "source_type": "keyword_search",
+    "rank": 13,
+    "author": "车机体验研究所",
+    "title": "小鹏OTA功能更新体验：亮点和槽点",
+    "text": "这次OTA新增功能挺多，但部分车主反馈车机动画和应用切换偶发卡顿。",
+    "keyword": "小鹏汽车",
+    "metrics": {"likes": 1320, "comments": 286, "shares": 122, "views": 210000, "hot_score": 79.4},
+    "comments": [
+      {"comment_id": "bili_ota_001", "author": "功能党", "text": "新增功能方向是对的，希望稳定性再打磨。", "likes": 188, "sentiment_hint": "neutral"},
+      {"comment_id": "bili_ota_002", "author": "车主", "text": "升级后应用切换确实偶尔卡一下。", "likes": 166, "sentiment_hint": "negative"},
+      {"comment_id": "bili_ota_003", "author": "体验党", "text": "语音和导航联动比以前好用。", "likes": 121, "sentiment_hint": "positive"}
+    ],
+    "published_at": "2026-05-18T16:20:00Z"
+  }
+]
