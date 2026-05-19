@@ -49,6 +49,8 @@ MediaCrawler/          社媒采集工具，作为 Git submodule 引入
 
 ## 快速启动
 
+完整操作说明见：[`docs/操作文档.md`](docs/操作文档.md)
+
 ### 1. 克隆仓库
 
 ```bash
